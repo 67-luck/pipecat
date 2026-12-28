@@ -856,6 +856,11 @@ class TestExpandUnitsUnambiguous(unittest.IsolatedAsyncioTestCase):
 
 
 class TestEmailToSpeech(unittest.IsolatedAsyncioTestCase):
+    async def test_long_token_before_address(self):
+        token = "a" * 32000
+        result = await email_to_speech(f"{token} <a.b+news@example.com>", "*")
+        self.assertEqual(result, f"{token} <a dot b plus news at example dot com>")
+
     async def test_simple_email(self):
         result = await email_to_speech("user@example.com", "*")
         self.assertIn("at", result)

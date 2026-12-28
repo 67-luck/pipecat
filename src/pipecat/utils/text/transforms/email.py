@@ -17,7 +17,10 @@ from pipecat.utils.text.transforms.languages import (
     write_in_language,
 )
 
-_EMAIL_RE = re.compile(r"[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}")
+# Only try the start of a local part. Otherwise a long token without an @
+# makes the regex scan every suffix before the next word can be spoken.
+_LOCAL_CHAR = r"[a-zA-Z0-9._%+\-]"
+_EMAIL_RE = re.compile(rf"(?<!{_LOCAL_CHAR}){_LOCAL_CHAR}+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{{2,}}")
 
 
 def _email_to_spoken(match: re.Match, words: EmailWords) -> str:
